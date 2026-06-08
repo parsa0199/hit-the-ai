@@ -7,7 +7,7 @@ from PyQt6.QtCore import QPointF, Qt, QUrl
 from PyQt6.QtGui import QBrush, QColor, QPainter, QPen, QRadialGradient
 from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer
 
-from effect_common import OverlayBase, SOUND_EFFECTS_DIR
+from .effect_common import OverlayBase, SOUND_EFFECTS_DIR
 
 EGG_SOUND = SOUND_EFFECTS_DIR / "freesound_community-egg-cracking-6844.mp3"
 SOUND_DELAY_MS = 0

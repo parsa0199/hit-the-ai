@@ -28,7 +28,7 @@ from PyQt6.QtWidgets import (
 )
 
 
-from effect_common import SOUND_EFFECTS_DIR
+from .effect_common import SOUND_EFFECTS_DIR
 
 WHIP_SOUND = SOUND_EFFECTS_DIR / "universfield-whip-02-242215.mp3"
 

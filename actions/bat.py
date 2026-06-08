@@ -18,7 +18,7 @@ from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QVBoxLayout, QWidget
 
 
-from effect_common import SOUND_EFFECTS_DIR
+from .effect_common import SOUND_EFFECTS_DIR
 
 BAT_SOUND = SOUND_EFFECTS_DIR / "freesound_community-bonk-sound-effect-36055.mp3"
 SOUND_DELAY_MS = 380

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tomato throw effect."""
+"""Snowball throw effect."""
 
 import math
 
@@ -7,25 +7,25 @@ from PyQt6.QtCore import QPointF, Qt, QUrl
 from PyQt6.QtGui import QBrush, QColor, QPainter, QPen, QRadialGradient
 from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer
 
-from effect_common import OverlayBase, SOUND_EFFECTS_DIR
+from .effect_common import OverlayBase, SOUND_EFFECTS_DIR
 
-TOMATO_SOUND = SOUND_EFFECTS_DIR / "freesound_community-tomato-squishwet-103934.mp3"
+SNOWBALL_SOUND = SOUND_EFFECTS_DIR / "alex_jauk-snowball-hit-02-279698.mp3"
 SOUND_DELAY_MS = 680
 
 
-class TomatoSound:
+class SnowballSound:
     def __init__(self):
         self._player = QMediaPlayer()
         self._audio = QAudioOutput()
         self._player.setAudioOutput(self._audio)
-        self._player.setSource(QUrl.fromLocalFile(str(TOMATO_SOUND)))
+        self._player.setSource(QUrl.fromLocalFile(str(SNOWBALL_SOUND)))
 
     def play(self):
         self._player.setPosition(0)
         self._player.play()
 
 
-class TomatoOverlay(OverlayBase):
+class SnowballOverlay(OverlayBase):
     LAUNCH_DELAY_MS = 500
     FLIGHT_MS = 180
     FLIGHT_POWER = 2.1
@@ -58,38 +58,37 @@ class TomatoOverlay(OverlayBase):
 
         self.update()
 
-    def _draw_tomato(self, painter: QPainter, pos: QPointF):
-        grad = QRadialGradient(QPointF(pos.x() - 4, pos.y() - 4), 24)
-        grad.setColorAt(0, QColor(255, 90, 70))
-        grad.setColorAt(0.6, QColor(210, 35, 30))
-        grad.setColorAt(1, QColor(150, 20, 18))
+    def _draw_snowball(self, painter: QPainter, pos: QPointF, radius: float):
+        grad = QRadialGradient(pos, radius * 1.2)
+        grad.setColorAt(0, QColor(255, 255, 255))
+        grad.setColorAt(0.55, QColor(220, 235, 245))
+        grad.setColorAt(1, QColor(180, 200, 220))
         painter.setBrush(QBrush(grad))
-        painter.setPen(QPen(QColor(100, 15, 12), 1.5))
-        painter.drawEllipse(pos, 20, 19)
-        painter.setBrush(QBrush(QColor(50, 120, 40)))
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.drawEllipse(QPointF(pos.x(), pos.y() - 18), 5, 4)
+        painter.setPen(QPen(QColor(160, 180, 200), 1.5))
+        painter.drawEllipse(pos, radius, radius)
 
     def _draw_splat(self, painter: QPainter):
         cx, cy = self._impact_pos.x(), self._impact_pos.y()
-        a = self._flash
-        blob = QRadialGradient(QPointF(cx, cy), 65)
-        blob.setColorAt(0, QColor(220, 40, 30, int(200 * a)))
-        blob.setColorAt(0.45, QColor(180, 25, 20, int(140 * a)))
-        blob.setColorAt(1, QColor(120, 10, 10, 0))
-        painter.setBrush(QBrush(blob))
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.drawEllipse(QPointF(cx, cy), 62, 48)
+        alpha = self._flash
+        for i in range(10):
+            angle = i * (math.pi * 2 / 10)
+            dist = 18 + (i % 3) * 12
+            r = 8 + (i % 4) * 3
+            sx = cx + math.cos(angle) * dist
+            sy = cy + math.sin(angle) * dist
+            g = QRadialGradient(QPointF(sx, sy), r)
+            g.setColorAt(0, QColor(255, 255, 255, int(200 * alpha)))
+            g.setColorAt(1, QColor(200, 220, 235, 0))
+            painter.setBrush(QBrush(g))
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.drawEllipse(QPointF(sx, sy), r, r * 0.8)
 
-        drip_pen = QPen(QColor(160, 20, 15, int(180 * a)), 4)
-        drip_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
-        painter.setPen(drip_pen)
-        for i in range(8):
-            angle = -math.pi / 2 + (i - 3.5) * 0.35
-            painter.drawLine(
-                QPointF(cx, cy),
-                QPointF(cx + math.cos(angle) * (30 + i * 5), cy + math.sin(angle) * (38 + i * 4)),
-            )
+        burst = QRadialGradient(QPointF(cx, cy), 50)
+        burst.setColorAt(0, QColor(255, 255, 255, int(160 * alpha)))
+        burst.setColorAt(0.5, QColor(210, 230, 245, int(80 * alpha)))
+        burst.setColorAt(1, QColor(180, 200, 220, 0))
+        painter.setBrush(QBrush(burst))
+        painter.drawEllipse(QPointF(cx, cy), 48, 36)
 
     def paintEvent(self, _event):
         if not self._active:
@@ -98,7 +97,7 @@ class TomatoOverlay(OverlayBase):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         self._apply_shake(painter)
         if not self._hit:
-            self._draw_tomato(painter, self._projectile_pos)
+            self._draw_snowball(painter, self._projectile_pos, 22)
         else:
             self._draw_splat(painter)
         painter.end()

@@ -18,7 +18,7 @@ from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QVBoxLayout, QWidget
 
 
-from effect_common import SOUND_EFFECTS_DIR
+from .effect_common import SOUND_EFFECTS_DIR
 
 FIRE_SOUND = SOUND_EFFECTS_DIR / "fronbondi_skegs-sfx-flame-thrower-blast-sound-effect-455786.mp3"
 SOUND_DELAY_MS = 100

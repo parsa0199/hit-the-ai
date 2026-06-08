@@ -12,6 +12,16 @@ Every line of this repo was written with AI assistance — which is kind of the 
 
 Stack: **Python 3** + **PyQt6** (transparent overlay windows, sounds, a tiny floating launcher bar).
 
+## Project layout
+
+```
+launcher.py          # entry point — navbar + target picker
+actions/             # one module per weapon + shared helpers
+  effect_common.py
+  whip.py, taser.py, bat.py, ...
+soundeffects/        # .mp3 files
+```
+
 ## Weapons
 
 | Icon | Effect |
@@ -56,15 +66,15 @@ python launcher.py
 **Run a single weapon** (each opens its own mini control panel):
 
 ```bash
-python whip.py
-python taser.py
-python bat.py
-python firegun.py
-python snowball.py
-python tomato.py
-python egg.py
-python rocket.py
-python grenade.py
+python -m actions.whip
+python -m actions.taser
+python -m actions.bat
+python -m actions.firegun
+python -m actions.snowball
+python -m actions.tomato
+python -m actions.egg
+python -m actions.rocket
+python -m actions.grenade
 ```
 
 Click the button, watch the animation blast across your screen, hear the sound, carry on coding.
@@ -86,7 +96,7 @@ This project will never be finished — and that's the point. If the AI made you
 - Custom sound packs ("it works on my machine", "just use React", etc.)
 
 **Easy wins if you want to contribute:**
-- Add a new weapon file + icon in `launcher.py` (copy an existing effect and go wild)
+- Add a new file under `actions/` + wire it up in `launcher.py` (copy an existing effect and go wild)
 - Drop new `.mp3` files into `soundeffects/`
 - Tweak timing, arcs, and impact flashes until it feels satisfying
 - Better startup message, sillier README lines, cursed emoji choices

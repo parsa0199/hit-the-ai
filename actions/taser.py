@@ -28,7 +28,7 @@ from PyQt6.QtWidgets import (
 )
 
 
-from effect_common import SOUND_EFFECTS_DIR
+from .effect_common import SOUND_EFFECTS_DIR
 
 TASER_SOUND = SOUND_EFFECTS_DIR / "u_l8g8ksncom-snd_tacataca3-412245.mp3"
 SOUND_DELAY_MS = 80

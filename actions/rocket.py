@@ -8,7 +8,7 @@ from PyQt6.QtGui import QBrush, QColor, QLinearGradient, QPainter, QPen, QRadial
 from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PyQt6.QtWidgets import QWidget
 
-from effect_common import SOUND_EFFECTS_DIR
+from .effect_common import SOUND_EFFECTS_DIR
 
 ROCKET_SOUND = SOUND_EFFECTS_DIR / "49053354-rocket-launcher-307512.mp3"
 SOUND_DELAY_MS = 120

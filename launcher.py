@@ -9,26 +9,26 @@ from PyQt6.QtCore import QEvent, QTimer, Qt, pyqtSignal
 from PyQt6.QtGui import QCloseEvent, QColor, QFont, QPainter, QShowEvent
 from PyQt6.QtWidgets import QApplication, QLabel, QMainWindow, QPushButton, QVBoxLayout, QWidget
 
-from effect_common import apply_impact_from_click
+from actions.effect_common import apply_impact_from_click
 
-from bat import SOUND_DELAY_MS as BAT_SOUND_DELAY
-from bat import BatOverlay, BatSound
-from egg import SOUND_DELAY_MS as EGG_SOUND_DELAY
-from egg import EggOverlay, EggSound
-from firegun import SOUND_DELAY_MS as FIRE_SOUND_DELAY
-from firegun import FiregunOverlay, FireSound
-from grenade import SOUND_DELAY_MS as GRENADE_SOUND_DELAY
-from grenade import GrenadeOverlay, GrenadeSound
-from rocket import SOUND_DELAY_MS as ROCKET_SOUND_DELAY
-from rocket import RocketOverlay, RocketSound
-from snowball import SOUND_DELAY_MS as SNOWBALL_SOUND_DELAY
-from snowball import SnowballOverlay, SnowballSound
-from taser import SOUND_DELAY_MS as TASER_SOUND_DELAY
-from taser import TaserOverlay, TaserSound
-from tomato import SOUND_DELAY_MS as TOMATO_SOUND_DELAY
-from tomato import TomatoOverlay, TomatoSound
-from whip import SOUND_DELAY_MS as WHIP_SOUND_DELAY
-from whip import WhipOverlay, WhipSound
+from actions.bat import SOUND_DELAY_MS as BAT_SOUND_DELAY
+from actions.bat import BatOverlay, BatSound
+from actions.egg import SOUND_DELAY_MS as EGG_SOUND_DELAY
+from actions.egg import EggOverlay, EggSound
+from actions.firegun import SOUND_DELAY_MS as FIRE_SOUND_DELAY
+from actions.firegun import FiregunOverlay, FireSound
+from actions.grenade import SOUND_DELAY_MS as GRENADE_SOUND_DELAY
+from actions.grenade import GrenadeOverlay, GrenadeSound
+from actions.rocket import SOUND_DELAY_MS as ROCKET_SOUND_DELAY
+from actions.rocket import RocketOverlay, RocketSound
+from actions.snowball import SOUND_DELAY_MS as SNOWBALL_SOUND_DELAY
+from actions.snowball import SnowballOverlay, SnowballSound
+from actions.taser import SOUND_DELAY_MS as TASER_SOUND_DELAY
+from actions.taser import TaserOverlay, TaserSound
+from actions.tomato import SOUND_DELAY_MS as TOMATO_SOUND_DELAY
+from actions.tomato import TomatoOverlay, TomatoSound
+from actions.whip import SOUND_DELAY_MS as WHIP_SOUND_DELAY
+from actions.whip import WhipOverlay, WhipSound
 
 ICON_SIZE = 34
 BAR_WIDTH = 42

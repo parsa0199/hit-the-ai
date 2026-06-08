@@ -7,7 +7,7 @@ from PyQt6.QtCore import QPointF, QTimer, Qt, pyqtSignal
 from PyQt6.QtGui import QPainter
 from PyQt6.QtWidgets import QWidget
 
-SOUND_EFFECTS_DIR = Path(__file__).resolve().parent / "soundeffects"
+SOUND_EFFECTS_DIR = Path(__file__).resolve().parent.parent / "soundeffects"
 
 
 def set_overlay_impact(overlay, nx: float, ny: float) -> None:
