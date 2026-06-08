@@ -69,6 +69,32 @@ python grenade.py
 
 Click the button, watch the animation blast across your screen, hear the sound, carry on coding.
 
+## Make it more fun
+
+This project will never be finished — and that's the point. If the AI made you mad today, channel that energy into code and make the arsenal worse.
+
+**Ideas we haven't built yet (your move):**
+- 🥊 Boxing glove punch
+- 💦 Water balloon
+- 🧯 Fire extinguisher (ironic)
+- 📎 Paper airplane
+- 🪨 Anvil (cartoon style)
+- 🐔 Rubber chicken
+- Combo mode — two weapons at once
+- Random weapon roulette
+- Hit counter / "AI sins" scoreboard
+- Custom sound packs ("it works on my machine", "just use React", etc.)
+
+**Easy wins if you want to contribute:**
+- Add a new weapon file + icon in `launcher.py` (copy an existing effect and go wild)
+- Drop new `.mp3` files into `soundeffects/`
+- Tweak timing, arcs, and impact flashes until it feels satisfying
+- Better startup message, sillier README lines, cursed emoji choices
+
+No tests required. No architecture reviews. If it makes someone laugh while their copilot hallucinates a third `useEffect`, it's a merge.
+
+Fork it, PR it, or build your own private branch of vengeance. The AI helped write this — the least it can do is take what comes next.
+
 ## Notes
 
 - Overlays are click-through — they won't block your mouse after the animation finishes.
